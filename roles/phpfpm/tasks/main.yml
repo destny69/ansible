@@ -1,0 +1,59 @@
+# ------------------------------------
+# Pre-reqs (no repeated apt update)
+# ------------------------------------
+- name: Install dependencies for PHP PPA
+  apt:
+    name:
+      - software-properties-common
+      - ca-certificates
+      - apt-transport-https
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+
+
+# ------------------------------------
+# Add Ondrej PHP PPA (no auto update)
+# ------------------------------------
+- name: Add Ondrej PHP PPA
+  apt_repository:
+    repo: ppa:ondrej/php
+    state: present
+    filename: ondrej-php
+    update_cache: no
+
+
+# ------------------------------------
+# Update apt cache once
+# ------------------------------------
+- name: Update apt cache after adding PPA
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+
+# ------------------------------------
+# Install PHP 8.2 packages in one shot
+# ------------------------------------
+- name: Install PHP 8.2 FPM and extensions
+  apt:
+    name:
+      - php8.2-fpm
+      - php8.2-cli
+      - php8.2-mysql
+      - php8.2-curl
+      - php8.2-mbstring
+      - php8.2-xml
+      - php8.2-zip
+    state: present
+    install_recommends: no
+
+
+# ------------------------------------
+# Ensure PHP-FPM service
+# ------------------------------------
+- name: Ensure PHP 8.2 FPM is running
+  service:
+    name: php8.2-fpm
+    state: started
+    enabled: yes

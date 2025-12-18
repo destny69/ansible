@@ -1,0 +1,4 @@
+mysql_root_password: StrongRoot@123
+mysql_db: mantra_db
+mysql_user: mantra_user
+mysql_user_password: User@1234

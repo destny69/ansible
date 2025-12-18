@@ -1,0 +1,53 @@
+- name: Install MySQL server
+  apt:
+    name: mysql-server
+    state: present
+    update_cache: yes
+
+- name: Ensure MySQL is running
+  service:
+    name: mysql
+    state: started
+    enabled: yes
+
+- name: Install PyMySQL (required for Ansible MySQL modules)
+  apt:
+    name: python3-pymysql
+    state: present
+
+
+- name: Check if MySQL root password is already set
+  mysql_info:
+    login_user: root
+    login_password: "{{ mysql_root_password }}"
+  register: mysql_root_login
+  failed_when: false
+  changed_when: false
+
+
+- name: Set MySQL root password (first run only)
+  mysql_user:
+    name: root
+    host: localhost
+    password: "{{ mysql_root_password }}"
+    login_unix_socket: /var/run/mysqld/mysqld.sock
+    check_implicit_admin: yes
+    state: present
+  when: mysql_root_login.failed
+
+- name: Create database
+  mysql_db:
+    name: "{{ mysql_db }}"
+    state: present
+    login_user: root
+    login_password: "{{ mysql_root_password }}"
+
+- name: Create application user
+  mysql_user:
+    name: "{{ mysql_user }}"
+    password: "{{ mysql_user_password }}"
+    priv: "{{ mysql_db }}.*:ALL"
+    state: present
+    login_user: root
+    login_password: "{{ mysql_root_password }}"
+
