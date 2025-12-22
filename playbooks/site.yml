@@ -1,8 +1,9 @@
-# - import_playbook: web.yml
-# - import_playbook: db.yml
-# - import_playbook: cert.yml
+- import_playbook: web.yml
+- import_playbook: db.yml
+- import_playbook: cert.yml
 - import_playbook: phpfpm.yml
 - import_playbook: composer.yml
+- import_playbook: docker.yml
 
 
 

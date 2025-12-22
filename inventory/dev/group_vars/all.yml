@@ -4,3 +4,9 @@ ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
 ansible_become: true
 ansible_python_interpreter: /usr/bin/python3
 
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
