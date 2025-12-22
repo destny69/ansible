@@ -1,5 +1,7 @@
-ansible_user: ubuntu
-ansible_ssh_private_key_file: /home/destiny/Downloads/loginkey.pem
+
+
+ansible_user: root
+ansible_port: 2223
 ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
 ansible_become: true
 ansible_python_interpreter: /usr/bin/python3
@@ -10,3 +12,4 @@ docker_packages:
   - containerd.io
   - docker-buildx-plugin
   - docker-compose-plugin
+# ansible_ssh_private_key_file: /home/destiny/Downloads/loginkey.pem
