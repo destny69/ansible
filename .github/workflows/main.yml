@@ -1,0 +1,48 @@
+name: Run Ansible Playbook
+
+on:
+  workflow_dispatch:
+    inputs:
+      playbook:
+        description: "Select Ansible playbook to run"
+        required: true
+        type: choice
+        options:
+          - cert.yml
+          - composer.yml
+          - crontab.yml
+          - db.yml
+          - docker.yml
+          - grafana.yml
+          - nodeexp.yml
+          - phpfpm.yml
+          - prometheus.yml
+          - web.yml
+          - site.yml
+
+jobs:
+  run-playbook:
+    name: Run Ansible Playbook
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ansible
+        run: |
+          sudo apt update
+          sudo apt install -y ansible
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Run Selected Playbook
+        run: |
+          ansible-playbook \
+            -i inventory/dev/hosts.ini \
+            playbooks/${{ inputs.playbook }}
